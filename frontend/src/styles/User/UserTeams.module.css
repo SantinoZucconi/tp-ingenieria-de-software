@@ -1,0 +1,384 @@
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .mainTitle {
+    font-size: 2rem;
+    color: #2e7d32;
+    margin: 0 0 0.5rem 0;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+    color: #666;
+    margin: 0.25rem 0 2rem 0;
+  }
+  
+  .stepper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  
+  .stepper::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #e0e0e0;
+    z-index: 1;
+  }
+  
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+  }
+  
+  .step:not(:last-child) {
+    margin-right: 1rem;
+  }
+  
+  .stepNumber {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    border: 3px solid #e0e0e0;
+    transition: all 0.3s ease;
+  }
+  
+  .step.active .stepNumber {
+    background-color: #2e7d32;
+    color: white;
+    border-color: #2e7d32;
+  }
+  
+  .step.completed .stepNumber {
+    background-color: #4caf50;
+    color: white;
+    border-color: #4caf50;
+  }
+  
+  .stepTitle {
+    font-size: 0.9rem;
+    color: #666;
+    text-align: center;
+  }
+  
+  .step.active .stepTitle {
+    color: #2e7d32;
+    font-weight: bold;
+  }
+  
+  .stepWrapper {
+    background-color: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+  }
+  
+  .stepContent {
+    min-height: 300px;
+  }
+  
+  .stepContent h3 {
+    margin-top: 0;
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+  
+  .inputGroup {
+    margin-bottom: 1.5rem;
+  }
+  
+  .inputGroup label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+  }
+  
+  .textInput, .textareaInput, .selectInput {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  
+  .textareaInput {
+    min-height: 100px;
+    resize: vertical;
+  }
+  
+  .helperText {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.3rem;
+  }
+  
+  .fileInputContainer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .fileInput {
+    display: none;
+  }
+  
+  .fileInputLabel {
+    padding: 0.5rem 1rem;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  
+  .fileInputText {
+    color: #666;
+    font-size: 0.9rem;
+  }
+  
+  .colorGroup {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  
+  .colorInput {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .colorPicker {
+    width: 60px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    padding: 12px 10px;
+  }
+  
+  .previewContainer {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .previewHeader {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .previewLogo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .previewLogo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .previewName {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  
+  .previewBody {
+    padding: 1.5rem;
+    background-color: white;
+  }
+  
+  .previewDetails {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 2rem;
+  }
+  
+  .previewDetail {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .previewDetail span {
+    font-size: 0.9rem;
+    color: #666;
+  }
+  
+  .colorPreview {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.3rem;
+  }
+  
+  .colorBox {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+  }
+  
+  .actions {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .primaryButton, .secondaryButton, .submitButton {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .primaryButton {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+  }
+  
+  .primaryButton:hover {
+    background-color: #1b5e20;
+  }
+  
+  .primaryButton:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+  
+  .secondaryButton {
+    background-color: white;
+    color: #2e7d32;
+    border: 1px solid #2e7d32;
+  }
+  
+  .secondaryButton:hover {
+    background-color: #f5f5f5;
+  }
+  
+  .submitButton {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+  }
+  
+  .submitButton:hover {
+    background-color: #1b5e20;
+  }
+  
+  @media (max-width: 768px) {
+    .container {
+      padding: 1rem;
+    }
+    
+    .stepper {
+      flex-wrap: wrap;
+    }
+    
+    .step {
+      width: 50%;
+      margin-bottom: 1rem;
+    }
+    
+    .colorGroup, .previewDetails {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+
+  .createdPopup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .popupContent {
+    background-color: white;
+    padding: 2rem 3rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 1.2rem;
+    color: #2c3e50;
+    animation: slideUp 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .checkmark {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #2e7d32;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+  
+  .header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .backButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #333;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+  }
+
+  .titleContainer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .backButton:hover {
+    color: #555;
+  }
