@@ -1,0 +1,33 @@
+.detailContainer {
+  display: flex;
+  padding: 20px;
+  gap: 30px;
+}
+
+.fieldInfo {
+  flex: 1;
+  max-width: 50%;
+}
+
+.bookingsSection {
+  flex: 1;
+}
+
+.imageGallery {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.imageGallery img {
+  max-height: 200px;
+  border-radius: 8px;
+}
+
+.details {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}

@@ -1,0 +1,179 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.logo {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #2e7d32;
+  margin-bottom: 0.5rem;
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #616161;
+}
+
+.modalTitle {
+  color: #2e7d32;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.modalSubtitle {
+  text-align: center;
+  color: #616161;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formRow {
+  display: flex;
+  gap: 1rem;
+}
+
+.formRow .formGroup {
+  flex: 1;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formLabel {
+  color: #2e7d32;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.formInput {
+  padding: 0.75rem;
+  border: 1px solid #bdbdbd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: #2e7d32;
+}
+
+.fileInputContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fileInputLabel {
+  padding: 0.5rem 1rem;
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.fileInputLabel:hover {
+  background-color: #c8e6c9;
+}
+
+.fileInput {
+  display: none;
+}
+
+.fileInputText {
+  font-size: 0.85rem;
+  color: #616161;
+}
+
+.btn {
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  width: 100%;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.primaryBtn {
+  background-color: #388e3c;
+  color: white;
+}
+
+.primaryBtn:hover {
+  background-color: #2e7d32;
+}
+
+.switchContainer {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.switchText {
+  color: #616161;
+  font-size: 0.9rem;
+}
+
+.switchLink {
+  color: #2e7d32;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.switchLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .modal {
+    width: 90%;
+    padding: 1.5rem;
+  }
+  
+  .formRow {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}
