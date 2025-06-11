@@ -31,7 +31,7 @@ import ar.uba.fi.ingsoft1.todo_template.user.UserService;
 
 @RestController
 @RequestMapping("/matches")
-@Tag(name = "matches")
+@Tag(name = "3 - Matches")
 @AllArgsConstructor
 public class MatchRestController {
 

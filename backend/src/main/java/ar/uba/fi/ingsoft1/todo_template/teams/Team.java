@@ -30,7 +30,6 @@ public class Team {
     private String name;
 
     @Lob
-    @Column
     private byte[] logo;
 
     @Column

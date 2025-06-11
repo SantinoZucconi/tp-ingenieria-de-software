@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -100,4 +101,33 @@ public class FieldService {
         return field.getAvailableTimes(date, reservationsToday, duration);
     }
 
+    public Page<Field> getFieldsByCriteria(
+            Pageable pageable,
+            String zone,
+            Double priceLowerThan,
+            Double priceGreaterThan,
+            Boolean covered,
+            GrassType grassType,
+            Boolean ilumination,
+            Double ratingHigherThan,
+            Double ratingLowerThan,
+            Boolean hasOpenMatches
+    ) {
+        Specification<Field> spec = FieldEspecification.isActive()
+                .and(FieldEspecification.byZone(zone))
+                .and(FieldEspecification.priceLowerThan(priceLowerThan))
+                .and(FieldEspecification.priceGreaterThan(priceGreaterThan))
+                .and(FieldEspecification.isCovered(covered))
+                .and(FieldEspecification.hasGrassType(grassType))
+                .and(FieldEspecification.hasIllumination(ilumination))
+                .and(FieldEspecification.ratingHigherThan(ratingHigherThan))
+                .and(FieldEspecification.ratingLowerThan(ratingLowerThan))
+                .and(FieldEspecification.hasOpenMatches(hasOpenMatches));
+        return fieldRepository.findAll(spec, pageable);
+    }
+
+    public Page<Field> getFieldsOwnedByAdmin(Pageable pageable , User user) {
+        Specification<Field> spec = FieldEspecification.byOwner(user);
+        return fieldRepository.findAll(spec, pageable);
+    }
 }
