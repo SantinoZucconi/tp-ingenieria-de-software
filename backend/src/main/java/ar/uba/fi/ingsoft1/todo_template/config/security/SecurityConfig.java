@@ -24,7 +24,7 @@ import java.util.List;
 public class SecurityConfig {
 
     public static final String[] PUBLIC_ENDPOINTS = { "/users/**", "/sessions"};
-    public static final String[] ADMIN_ENDPOINTS = {  "/field/admin/**" };
+    public static final String[] ADMIN_ENDPOINTS = {  "/admin/**" };
     private final JwtAuthFilter authFilter;
 
     @Bean
@@ -40,7 +40,7 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
-                        .requestMatchers(ADMIN_ENDPOINTS).hasRole("ADMIN")
+                        .requestMatchers(ADMIN_ENDPOINTS).hasAuthority("ADMIN")
                         .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(sessionManager -> sessionManager

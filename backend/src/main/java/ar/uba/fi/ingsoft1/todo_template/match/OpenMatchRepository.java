@@ -29,7 +29,4 @@ public interface OpenMatchRepository extends JpaRepository<OpenMatch, Long> {
     @Query("SELECT m FROM open_matches m JOIN FETCH m.players p WHERE :player MEMBER OF m.players ORDER BY m.reservation.date, m.reservation.startHour")
     Page<OpenMatch> findAllMatchesByPlayer(User player, Pageable pageable);
 
-    
-        
-    
 }
